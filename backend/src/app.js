@@ -5,11 +5,15 @@ import { config } from './config.js';
 import { query } from './db.js';
 import { AppError } from './errors.js';
 import { authRouter } from './auth/routes.js';
+import { adminRouter } from './admin/routes.js';
+import { propertiesRouter } from './properties/routes.js';
+import { roomsRouter } from './rooms/routes.js';
+import { bookingsRouter } from './bookings/routes.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 export function createApp() {
   const app = express();
-  app.set('trust proxy', 1); 
+  app.set('trust proxy', 1); // behind Render's proxy, so req.ip is the real client
   app.use(helmet());
   app.use(cors({ origin: config.corsOrigin }));
   app.use(express.json({ limit: '100kb' }));
@@ -25,8 +29,12 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRouter);
+  app.use('/api/admin', adminRouter);
+  app.use('/api/properties', propertiesRouter);
+  app.use('/api/rooms', roomsRouter);
+  app.use('/api/bookings', bookingsRouter);
 
   app.use((req, res, next) => next(new AppError(404, 'Not found')));
-  app.use(errorHandler); // must be last
+  app.use(errorHandler); //errorhandling 
   return app;
 }
