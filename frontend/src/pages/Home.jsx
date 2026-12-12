@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { Banner } from '../components/Banner.jsx';
 import { Field } from '../components/Field.jsx';
-import { imageSrc } from '../config.js';
+import { RoomImage } from '../components/RoomImage.jsx';
 import { nightsBetween } from '../dates.js';
 import { formatInr, plural } from '../format.js';
 import { searchSchema, validate } from '../schemas.js';
@@ -84,7 +84,7 @@ export function Home() {
         <Field label="Min price (INR)" name="minRate" type="number" min="0" inputMode="numeric" value={form.minRate} onChange={change} error={formErrors.minRate} />
         <Field label="Max price (INR)" name="maxRate" type="number" min="0" inputMode="numeric" value={form.maxRate} onChange={change} error={formErrors.maxRate} />
         <div className="search-actions">
-          <button type="submit" className="btn">Search</button>
+          <button type="submit" className="btn" data-testid="search-submit">Search</button>
           <button type="button" className="btn btn-ghost" onClick={() => setParams({})}>Clear</button>
         </div>
       </form>
@@ -103,10 +103,10 @@ export function Home() {
           ) : (
             <ul className="grid">
               {result.data.map((room) => (
-                <li key={room.id} className="card">
+                <li key={room.id} className="card" data-testid="room-card">
                   <Link to={`/rooms/${room.id}${datesQuery}`} className="card-link">
                     {room.imageUrl ? (
-                      <img className="room-photo" src={imageSrc(room.imageUrl)} alt={`${room.type} room ${room.roomNumber} at ${room.propertyName}`} loading="lazy" />
+                      <RoomImage url={room.imageUrl} width={480} className="room-photo" lazy alt={ "${room.type} room ${room.roomNumber} at ${room.propertyName}" } />
                     ) : (
                       <div className="room-photo placeholder">No photo yet</div>
                     )}

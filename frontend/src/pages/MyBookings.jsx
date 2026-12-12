@@ -71,7 +71,7 @@ export function MyBookings() {
             </thead>
             <tbody>
               {result.data.map((b) => (
-                <tr key={b.id}>
+                <tr key={b.id} data-testid="booking-row">
                   <td><strong>{b.propertyName}</strong><br /><span className="muted small">{b.roomType} {b.roomNumber} - booking #{b.id}</span></td>
                   <td>{formatDate(b.checkIn)} to {formatDate(b.checkOut)}<br /><span className="muted small">{plural(nightsBetween(b.checkIn, b.checkOut), 'night')}</span></td>
                   <td>{formatInr(b.amountInr)}</td>
@@ -81,13 +81,13 @@ export function MyBookings() {
                       confirmId === b.id ? (
                         <span className="confirm">
                           Cancel this booking?{' '}
-                          <button type="button" className="btn btn-danger" disabled={busyId === b.id} onClick={() => cancel(b.id)}>
+                          <button type="button" className="btn btn-danger" disabled={busyId === b.id} onClick={() => cancel(b.id)} data-testid="confirm-cancel">
                             {busyId === b.id ? 'Cancelling...' : 'Yes, cancel'}
                           </button>{' '}
                           <button type="button" className="btn btn-ghost" onClick={() => setConfirmId(null)}>Keep it</button>
                         </span>
                       ) : (
-                        <button type="button" className="btn btn-ghost" onClick={() => setConfirmId(b.id)}>Cancel</button>
+                       <button type="button" className="btn btn-ghost" onClick={() => setConfirmId(b.id)} data-testid="cancel-booking">Cancel</button>
                       )
                     )}
                   </td>

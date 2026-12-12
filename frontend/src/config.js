@@ -1,4 +1,6 @@
+import { resolveImageUrl } from './imageUrl.js';
+
+// Empty in development (Vite proxies /api). In production, VITE_API_URL points at the backend.
 export const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
 
-// Room photos are stored by the backend and referenced by path.
-export const imageSrc = (path) => (path ? `${API_URL}${path}` : null);
+export const imageSrc = (path) => resolveImageUrl(path, API_URL);

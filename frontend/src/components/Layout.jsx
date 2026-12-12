@@ -3,6 +3,7 @@ import { useAuth } from '../auth.jsx';
 
 export function Layout() {
   const { user, ready, logout } = useAuth();
+  const isStaff = user?.role === 'employee' || user?.role === 'admin';
 
   return (
     <>
@@ -12,12 +13,13 @@ export function Layout() {
           <nav aria-label="Main">
             <NavLink to="/" end>Rooms</NavLink>
             {user?.role === 'user' && <NavLink to="/my-bookings">My bookings</NavLink>}
+            {isStaff && <NavLink to="/staff">Staff area</NavLink>}
           </nav>
           <div className="nav-user">
             {!ready ? null : user ? (
               <>
                 <span className="small muted">{user.email} <span className="badge">{user.role}</span></span>
-                <button type="button" className="btn btn-ghost" onClick={logout}>Log out</button>
+               <button type="button" className="btn btn-ghost" onClick={logout} data-testid="logout">Log out</button>
               </>
             ) : (
               <>
