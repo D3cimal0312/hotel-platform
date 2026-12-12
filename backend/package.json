@@ -3,18 +3,19 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
- "scripts": {
-  "dev": "node --watch src/server.js",
-  "start": "node src/server.js",
-  "migrate": "node-pg-migrate --envPath .env -m migrations",
-  "db-check": "node scripts/check-constraints.js",
-  "create-user": "node scripts/create-user.js",
-  "test": "node --test \"tests/*.test.js\"",
-  "coverage": "node --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" \"tests/*.test.js\"",
-  "lint": "eslint .",
-  "seed": "node scripts/seed.js",
-  "seed-reset": "node scripts/seed.js --reset"
-},
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "migrate": "node-pg-migrate --envPath .env -m migrations",
+    "db-check": "node scripts/check-constraints.js",
+    "create-user": "node scripts/create-user.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" \"tests/*.test.js\"",
+    "lint": "eslint .",
+    "seed": "node scripts/seed.js",
+    "seed-reset": "node scripts/seed.js --reset",
+    "reset-password": "node scripts/reset-password.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -29,6 +30,7 @@
   "type": "module",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
@@ -36,6 +38,7 @@
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
+    "node-pg-migrate": "^9.0.1",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
@@ -46,7 +49,6 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
-    "node-pg-migrate": "^9.0.0",
     "supertest": "^7.3.2"
   }
 }

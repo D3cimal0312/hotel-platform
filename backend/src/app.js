@@ -17,7 +17,7 @@ export function createApp() {
   const app = express();
   app.set('trust proxy', 1); // behind Render's proxy, so req.ip is the real client
   app.use(helmet());
-  app.use(cors({ origin: config.corsOrigin }));
+  app.use(cors({ origin: config.corsOrigins })); // only the listed front-end addresses
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/health', (req, res) => res.json({ status: 'ok' }));
@@ -30,7 +30,7 @@ export function createApp() {
     }
   });
 
-  // Room photos: public, and allowed to be embedded by the front end on another origin.
+  // Local room photos: public, and allowed to be embedded by a front end on another origin.
   app.use('/uploads', (req, res, next) => {
     res.set('Cross-Origin-Resource-Policy', 'cross-origin');
     next();
