@@ -39,6 +39,8 @@ export const searchSchema = z
   .object({
     propertyId: z.string(),
     type: z.string(),
+    minCapacity: z.string().optional().refine((v) => v === undefined || v === '' || (/^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 10), 'Choose 1 to 10 guests'),
+    
     minRate: optionalMoney,
     maxRate: optionalMoney,
     checkIn: optionalDate,

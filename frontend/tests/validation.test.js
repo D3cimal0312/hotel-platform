@@ -80,3 +80,12 @@ test('search: empty filters are fine, dates come as a pair, prices must be in or
   assert.equal(validate(searchSchema, { ...blank, minRate: '5000', maxRate: '1000' }).errors.maxRate, 'The minimum is above the maximum');
   assert.equal(validate(searchSchema, { ...blank, minRate: '-5' }).errors.minRate, 'Enter a positive number');
 });
+
+test('search: guests must be a whole number from 1 to 10 when given', () => {
+  const blank = { propertyId: '', type: '', minRate: '', maxRate: '', checkIn: '', checkOut: '' };
+  assert.deepEqual(validate(searchSchema, { ...blank, minCapacity: '' }).errors, {});
+  assert.deepEqual(validate(searchSchema, { ...blank, minCapacity: '4' }).errors, {});
+  assert.equal(validate(searchSchema, { ...blank, minCapacity: '0' }).errors.minCapacity, 'Choose 1 to 10 guests');
+  assert.equal(validate(searchSchema, { ...blank, minCapacity: '11' }).errors.minCapacity, 'Choose 1 to 10 guests');
+  assert.equal(validate(searchSchema, { ...blank, minCapacity: 'abc' }).errors.minCapacity, 'Choose 1 to 10 guests');
+});
