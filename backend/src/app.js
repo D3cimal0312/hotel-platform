@@ -21,6 +21,8 @@ export function createApp() {
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/health', (req, res) => res.json({ status: 'ok' }));
+  // Public runtime settings the front end needs, e.g. the USD/INR rate used for price display.
+  app.get('/api/config', (req, res) => res.json({ usdInr: config.usdInr }));
   app.get('/health/db', async (req, res) => {
     try {
       await query('SELECT 1');

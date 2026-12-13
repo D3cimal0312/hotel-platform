@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.jsx';
 import { RequireAuth } from './components/RequireAuth.jsx';
@@ -14,8 +15,27 @@ import { StaffHotels } from './pages/staff/StaffHotels.jsx';
 import { StaffReservations } from './pages/staff/StaffReservations.jsx';
 import { StaffRooms } from './pages/staff/StaffRooms.jsx';
 import { StaffUsers } from './pages/staff/StaffUsers.jsx';
+import { API_URL } from './config.js';
+import { setUsdInr } from './format.js';
 
 export function App() {
+  const [, refreshPrices] = useState(0);
+
+  // Load the USD/INR rate once so price labels can show rupees and dollars.
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_URL}/api/config`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.usdInr) {
+          setUsdInr(data.usdInr);
+          refreshPrices((n) => n + 1);
+        }
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
   return (
     <Routes>
       <Route element={<Layout />}>
