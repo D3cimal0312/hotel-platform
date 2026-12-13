@@ -5,7 +5,10 @@ import { Footer } from './Footer.jsx';
 
 export function Layout() {
   const { user, ready, logout } = useAuth();
+  const { pathname } = useLocation();
   const isStaff = user?.role === 'employee' || user?.role === 'admin';
+  const fullWidth = pathname === '/' || pathname === '/about'; // these pages place their own sections edge to edge
+  const inStaffArea = pathname.startsWith('/staff');
 
   return (
     <>
@@ -31,8 +34,8 @@ export function Layout() {
           <div className="nav-user">
             {!ready ? null : user ? (
               <>
-                <span className="small muted">{user.email} <span className="badge">{user.role}</span></span>
-               <button type="button" className="btn btn-ghost" onClick={logout} data-testid="logout">Log out</button>
+                <span className="small muted nav-email">{user.email} <span className="badge">{user.role}</span></span>
+                <button type="button" className="btn btn-ghost" onClick={logout} data-testid="logout">Log out</button>
               </>
             ) : (
               <>

@@ -5,6 +5,7 @@ import { Banner } from '../../components/Banner.jsx';
 import { ConfirmButton } from '../../components/ConfirmButton.jsx';
 import { Field } from '../../components/Field.jsx';
 import { Pager } from '../../components/Pager.jsx';
+import { RoomImage } from '../../components/RoomImage.jsx';
 import { imageSrc } from '../../config.js';
 import { formatInr } from '../../format.js';
 import { checkImageFile } from '../../imageCheck.js';
