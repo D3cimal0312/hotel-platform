@@ -2,8 +2,10 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.jsx';
 import { RequireAuth } from './components/RequireAuth.jsx';
 import { StaffLayout } from './components/StaffLayout.jsx';
+import { About } from './pages/About.jsx';
 import { AuthPage } from './pages/AuthPage.jsx';
 import { Home } from './pages/Home.jsx';
+import { Legal } from './pages/Legal.jsx';
 import { MyBookings } from './pages/MyBookings.jsx';
 import { NotFound } from './pages/NotFound.jsx';
 import { RoomDetail } from './pages/RoomDetail.jsx';
@@ -18,6 +20,9 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
+        <Route path="privacy" element={<Legal page="privacy" />} />
+        <Route path="terms" element={<Legal page="terms" />} />
         <Route path="rooms/:id" element={<RoomDetail />} />
         <Route path="login" element={<AuthPage mode="login" />} />
         <Route path="register" element={<AuthPage mode="register" />} />
