@@ -4,7 +4,7 @@ import { log } from '../logger.js';
 import { hashPassword } from '../auth/passwords.js';
 import { revokeAllRefreshTokens } from '../auth/tokens.js';
 
-const COLUMNS = 'id, email, role, property_id AS "propertyId"';
+const COLUMNS = 'id, email, role, property_id AS "propertyId", created_at AS "createdAt"';
 
 async function assertHotelExists(propertyId) {
   const { rows } = await query('SELECT id FROM properties WHERE id = $1', [propertyId]);

@@ -160,7 +160,7 @@ export function StaffUsers() {
                         </select>
                       ) : hotelName(u.propertyId)}
                     </td>
-                    <td>{formatDate(u.createdAt.slice(0, 10))}</td>
+                    <td>{u.createdAt ? formatDate(u.createdAt.slice(0, 10)) : '-'}</td>
                     <td>
                       {editing ? (
                         <>
