@@ -92,24 +92,14 @@ export function Home() {
 
   return (
     <>
-      <h1>Find your stay in Mumbai</h1>
-
-      <form className="search" onSubmit={onSubmit} noValidate>
-        <Field label="Hotel" name="propertyId" as="select" value={form.propertyId} onChange={change} error={formErrors.propertyId}>
-          <option value="">All hotels</option>
-          {hotels.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}
-        </Field>
-        <Field label="Room type" name="type" as="select" value={form.type} onChange={change} error={formErrors.type}>
-          <option value="">Any type</option>
-          {ROOM_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
-        </Field>
-        <Field label="Check-in" name="checkIn" type="date" value={form.checkIn} onChange={change} error={formErrors.checkIn} />
-        <Field label="Check-out" name="checkOut" type="date" value={form.checkOut} onChange={change} error={formErrors.checkOut} />
-        <Field label="Min price (INR)" name="minRate" type="number" min="0" inputMode="numeric" value={form.minRate} onChange={change} error={formErrors.minRate} />
-        <Field label="Max price (INR)" name="maxRate" type="number" min="0" inputMode="numeric" value={form.maxRate} onChange={change} error={formErrors.maxRate} />
-        <div className="search-actions">
-          <button type="submit" className="btn" data-testid="search-submit">Search</button>
-          <button type="button" className="btn btn-ghost" onClick={() => setParams({})}>Clear</button>
+      <section className="hero">
+        <div className="hero-inner">
+          <span className="pill">Welcome to {SITE.name}</span>
+          <h1>Coastal serenity, curated for you</h1>
+          <p>
+            Quiet rooms and easy booking across fourteen hotels along the Mumbai shoreline.
+            Choose your dates and find a place to rest.
+          </p>
         </div>
       </section>
 
@@ -128,41 +118,15 @@ export function Home() {
             </Field>
           </div>
 
-      {result && (
-        <>
-          <p className="muted" aria-live="polite">
-            {plural(result.total, 'room')} found{stayNights > 0 && ` for ${plural(stayNights, 'night')}`}
-            {loading && ' (updating...)'}
-          </p>
-          {result.data.length === 0 ? (
-            <p>No rooms match. Try different dates or a wider price range.</p>
-          ) : (
-            <ul className="grid">
-              {result.data.map((room) => (
-                <li key={room.id} className="card" data-testid="room-card">
-                  <Link to={`/rooms/${room.id}${datesQuery}`} className="card-link">
-                    {room.imageUrl ? (
-                      <RoomImage url={room.imageUrl} width={480} className="room-photo" lazy alt={ "${room.type} room ${room.roomNumber} at ${room.propertyName}" } />
-                    ) : (
-                      <div className="room-photo placeholder">No photo yet</div>
-                    )}
-                    <div className="card-body">
-                      <h3>{room.propertyName}</h3>
-                      <p className="muted small">{room.type} - Room {room.roomNumber} - up to {room.capacity} guests</p>
-                      <p className="price">{formatInr(room.rateInr)} <span className="muted small">per night</span></p>
-                      {stayNights > 0 && <p className="small">About {formatInr(stayNights * room.rateInr)} for {plural(stayNights, 'night')}</p>}
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-          {totalPages > 1 && (
-            <nav className="pager" aria-label="Pages">
-              <button type="button" className="btn btn-ghost" disabled={page <= 1} onClick={() => goToPage(page - 1)}>Previous</button>
-              <span className="small">Page {page} of {totalPages}</span>
-              <button type="button" className="btn btn-ghost" disabled={page >= totalPages} onClick={() => goToPage(page + 1)}>Next</button>
-            </nav>
+          {showMore && (
+            <div className="filter-more">
+              <Field label="Room type" name="type" as="select" value={form.type} onChange={change} error={formErrors.type}>
+                <option value="">Any type</option>
+                {ROOM_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+              </Field>
+              <Field label="Min price (INR)" name="minRate" type="number" min="0" inputMode="numeric" value={form.minRate} onChange={change} error={formErrors.minRate} />
+              <Field label="Max price (INR)" name="maxRate" type="number" min="0" inputMode="numeric" value={form.maxRate} onChange={change} error={formErrors.maxRate} />
+            </div>
           )}
 
           <div className="filter-foot">
