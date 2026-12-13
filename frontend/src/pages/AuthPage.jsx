@@ -9,15 +9,17 @@ export function AuthPage({ mode }) {
   const isLogin = mode === 'login';
   const { user, login, register } = useAuth();
   const location = useLocation();
-  const from = location.state?.from ?? '/';
 
   const [values, setValues] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  // Once login succeeds the user object appears and this redirect runs: no manual navigation needed.
-  if (user) return <Navigate to={from} replace />;
+  // Once login succeeds the user object appears and this redirect runs. Staff start in their own area.
+  if (user) {
+    const home = user.role === 'user' ? '/' : '/staff';
+    return <Navigate to={location.state?.from ?? home} replace />;
+  }
 
   const change = (e) => setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
 
@@ -54,7 +56,7 @@ export function AuthPage({ mode }) {
           error={errors.password}
         />
         {!isLogin && <p className="small muted">At least 8 characters.</p>}
-        <button type="submit" className="btn btn-block" disabled={busy}>
+       <button type="submit" className="btn btn-block" disabled={busy} data-testid="auth-submit">
           {busy ? 'Please wait...' : isLogin ? 'Log in' : 'Sign up'}
         </button>
       </form>

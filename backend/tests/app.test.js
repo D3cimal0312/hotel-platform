@@ -42,9 +42,11 @@ test('security headers are set and the framework is not advertised', async () =>
   assert.equal(res.headers['x-powered-by'], undefined);
 });
 
-test('CORS allows only the configured front-end origin', async () => {
-  const res = await api.get('/health').set('Origin', 'https://evil.example');
-  assert.equal(res.headers['access-control-allow-origin'], config.corsOrigin);
+test('CORS allows only the configured front-end origins', async () => {
+  const allowed = await api.get('/health').set('Origin', config.corsOrigins[0]);
+  assert.equal(allowed.headers['access-control-allow-origin'], config.corsOrigins[0]);
+  const blocked = await api.get('/health').set('Origin', 'https://evil.example');
+  assert.equal(blocked.headers['access-control-allow-origin'], undefined);
 });
 
 test('an oversized JSON body is rejected with 413', async () => {

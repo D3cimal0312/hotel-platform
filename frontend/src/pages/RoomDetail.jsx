@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { Banner } from '../components/Banner.jsx';
 import { Field } from '../components/Field.jsx';
-import { imageSrc } from '../config.js';
+import { RoomImage } from '../components/RoomImage.jsx';
 import { formatDate, nightsBetween, todayInIndia } from '../dates.js';
 import { formatInr, plural } from '../format.js';
 import { bookingSchema, validate } from '../schemas.js';
@@ -73,7 +73,7 @@ export function RoomDetail() {
       <div className="detail-grid">
         <div>
           {room.imageUrl ? (
-            <img className="detail-photo" src={imageSrc(room.imageUrl)} alt={`${room.type} room ${room.roomNumber} at ${room.propertyName}`} />
+          <RoomImage url={room.imageUrl} width={1000} className="detail-photo" alt={`${room.type} room ${room.roomNumber} at ${room.propertyName}`} />
           ) : (
             <div className="detail-photo placeholder">No photo yet</div>
           )}
@@ -108,7 +108,7 @@ export function RoomDetail() {
                   <span className="small muted"> The final price is confirmed by the server.</span>
                 </p>
               )}
-              <button type="submit" className="btn btn-block" disabled={submitting}>
+            <button type="submit" className="btn btn-block" disabled={submitting} data-testid="book-button">
                 {submitting ? 'Booking...' : user ? 'Book now' : 'Log in to book'}
               </button>
             </form>
